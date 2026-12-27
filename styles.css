@@ -28,6 +28,12 @@ body.app-modal-open{overflow:hidden}
 .ask-panel,.ask-form{background:linear-gradient(180deg,#ffffff08,#ffffff04);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
 .ask-panel p{color:var(--muted)}
 .ask-host{margin:6px 0 12px;font-family:Oswald,sans-serif;font-size:2.4rem;line-height:.95;letter-spacing:.04em;color:var(--silver)}
+.ask-cta{flex-direction:column;align-items:stretch}
+.ask-cta .btn{width:100%}
+.ask-voice-btn{gap:8px;border-color:#e67e2280;color:var(--cream);background:#e67e2214}
+.ask-voice-btn:hover,.ask-voice-btn:focus-visible{border-color:var(--amber-hot);color:#fff}
+.ask-voice-icon{flex:none;color:var(--amber-hot)}
+.ask-voice-note{margin:12px 0 0;color:var(--muted);font-size:.95rem}
 .ask-email{margin:18px 0 0}
 .ask-email a,.ask-status a{color:var(--silver)}
 .ask-email a:hover,.ask-email a:focus-visible,.ask-status a:hover,.ask-status a:focus-visible{color:var(--amber-hot)}
