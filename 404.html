@@ -179,6 +179,16 @@
                 rel="noopener noreferrer"
                 >Listen on Amazon Music</a
               >
+              <button
+                class="btn btn-ghost get-app-btn"
+                type="button"
+                id="get-app-btn"
+                aria-haspopup="dialog"
+                aria-controls="app-modal"
+                hidden
+              >
+                Get the App
+              </button>
             </div>
           </div>
           <div class="hero-emblem">
@@ -565,5 +575,46 @@
         </p>
       </div>
     </footer>
+
+    <div class="app-modal" id="app-modal" hidden>
+      <div class="app-modal-backdrop" data-app-close></div>
+      <div
+        class="app-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="app-modal-title"
+        aria-describedby="app-modal-intro"
+        tabindex="-1"
+      >
+        <img
+          class="app-modal-icon"
+          src="/apple-touch-icon.png"
+          alt="The Flip coin icon"
+          width="88"
+          height="88"
+        />
+        <h2 id="app-modal-title">Get the App</h2>
+        <p id="app-modal-intro">
+          Save wflpmedia.com to your home screen and The Flip opens like an app.
+        </p>
+        <div class="app-modal-steps">
+          <h3>iPhone or iPad (Safari)</h3>
+          <p>
+            Tap the <strong>Share</strong> button at the bottom of Safari, then
+            tap <strong>Add to Home Screen</strong> and <strong>Add</strong>.
+          </p>
+        </div>
+        <div class="app-modal-steps">
+          <h3>Android (Chrome)</h3>
+          <p>
+            Tap the three-dot menu in the top right, then tap
+            <strong>Add to Home screen</strong> or <strong>Install app</strong>.
+          </p>
+        </div>
+        <button class="btn btn-primary app-modal-close" type="button" data-app-close>
+          Close
+        </button>
+      </div>
+    </div>
   </body>
 </html>

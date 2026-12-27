@@ -125,6 +125,120 @@
       });
   }
 
+  function setupInstall() {
+    var btn = document.querySelector("#get-app-btn");
+    var modal = document.querySelector("#app-modal");
+    if (!btn || !modal) return;
+
+    var card = modal.querySelector(".app-modal-card");
+    var closeBtn = modal.querySelector(".app-modal-close");
+    var deferredPrompt = null;
+    var lastFocus = null;
+
+    function isStandalone() {
+      var standaloneDisplay = false;
+      try {
+        standaloneDisplay = window.matchMedia("(display-mode: standalone)").matches ||
+          window.matchMedia("(display-mode: fullscreen)").matches ||
+          window.matchMedia("(display-mode: minimal-ui)").matches;
+      } catch (e) {}
+      return standaloneDisplay || window.navigator.standalone === true;
+    }
+
+    function refreshButton() {
+      btn.hidden = isStandalone();
+    }
+
+    function openModal() {
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add("app-modal-open");
+      (closeBtn || card).focus();
+    }
+
+    function closeModal() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.classList.remove("app-modal-open");
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    }
+
+    window.addEventListener("beforeinstallprompt", function (event) {
+      event.preventDefault();
+      deferredPrompt = event;
+      refreshButton();
+    });
+
+    window.addEventListener("appinstalled", function () {
+      deferredPrompt = null;
+      btn.hidden = true;
+      closeModal();
+    });
+
+    btn.addEventListener("click", function () {
+      if (deferredPrompt) {
+        var promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          var shown = promptEvent.prompt();
+          if (shown && typeof shown.then === "function") {
+            shown.then(function () {}, function () { openModal(); });
+          }
+        } catch (e) {
+          openModal();
+        }
+        if (promptEvent.userChoice && typeof promptEvent.userChoice.then === "function") {
+          promptEvent.userChoice.then(function () {}, function () {});
+        }
+        return;
+      }
+      openModal();
+    });
+
+    modal.addEventListener("click", function (event) {
+      var t = event.target;
+      if (t && t.closest && t.closest("[data-app-close]")) closeModal();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (modal.hidden) return;
+      if (event.key === "Escape" || event.key === "Esc") {
+        closeModal();
+        return;
+      }
+      if (event.key === "Tab") {
+        var focusable = modal.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])");
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === card)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    try {
+      var mq = window.matchMedia("(display-mode: standalone)");
+      if (mq.addEventListener) mq.addEventListener("change", refreshButton);
+      else if (mq.addListener) mq.addListener(refreshButton);
+    } catch (e) {}
+
+    refreshButton();
+
+    if (navigator.serviceWorker) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {
+          // Install still works through the instructions modal if this fails.
+        });
+      });
+    }
+  }
+
   setupNav();
   loadEpisodes();
+  setupInstall();
 })();
