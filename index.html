@@ -141,6 +141,7 @@
           <a href="#about">About</a>
           <a href="#segments">Segments</a>
           <a href="#merch">Merch</a>
+          <a href="#ask-coach-dan">Ask Coach Dan</a>
         </nav>
       </div>
     </header>
@@ -556,6 +557,142 @@
                 </div>
               </article>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section ask" id="ask-coach-dan" aria-labelledby="ask-coach-dan-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Write in</p>
+            <h2 id="ask-coach-dan-title">Ask Coach Dan</h2>
+            <p>
+              Send Danny Lynam a note from the website or from socials. Share a
+              general question, a suggestion, a topic to discuss, a guest idea,
+              a compliment, a complaint, or a prayer request. You can also text
+              THE FLIP phone directly.
+            </p>
+          </div>
+
+          <div class="ask-layout">
+            <aside class="ask-panel">
+              <p class="about-kicker">Direct line</p>
+              <p class="ask-host">Danny Lynam</p>
+              <p>
+                Coach Dan reads what listeners send. Use the form, or text the
+                show phone if that is easier.
+              </p>
+              <div class="cta-row">
+                <a class="btn btn-primary" href="sms:+18139225873"
+                  >Text THE FLIP Studio: (813) 922-5873</a
+                >
+              </div>
+              <p class="ask-email">
+                Prefer email?
+                <a href="mailto:danny@wflpmedia.com">danny@wflpmedia.com</a>
+              </p>
+            </aside>
+
+            <form
+              class="ask-form"
+              id="ask-coach-dan-form"
+              action="https://script.google.com/macros/s/AKfycbz5YFOlUMbQZ6tVHr38iywQA0gvHJ3Db5ngbj5jEW49s0bb-RC22PYVbHEVHah3NK5x/exec"
+              method="post"
+            >
+              <div class="ask-field">
+                <label for="ask-reason">What is this about?</label>
+                <select id="ask-reason" name="reason" required>
+                  <option value="" selected disabled>Choose one</option>
+                  <option value="General Question">General Question</option>
+                  <option value="Suggestion / Topic to Discuss">Suggestion / Topic to Discuss</option>
+                  <option value="Guest Idea">Guest Idea</option>
+                  <option value="Prayer Request">Prayer Request</option>
+                  <option value="Compliment">Compliment</option>
+                  <option value="Complaint">Complaint</option>
+                </select>
+              </div>
+
+              <div class="ask-field">
+                <label for="ask-name">Name or made-up name</label>
+                <input
+                  id="ask-name"
+                  name="name"
+                  type="text"
+                  autocomplete="nickname"
+                  required
+                />
+              </div>
+
+              <div class="ask-row">
+                <div class="ask-field">
+                  <label for="ask-email">Email <span class="ask-optional">(optional)</span></label>
+                  <input
+                    id="ask-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    inputmode="email"
+                  />
+                </div>
+                <div class="ask-field">
+                  <label for="ask-phone">Phone <span class="ask-optional">(optional)</span></label>
+                  <input
+                    id="ask-phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    inputmode="tel"
+                  />
+                </div>
+              </div>
+
+              <div class="ask-field">
+                <label for="ask-fish-story"
+                  >Story about your favorite fish
+                  <span class="ask-optional">(optional)</span></label
+                >
+                <textarea
+                  id="ask-fish-story"
+                  name="fishStory"
+                  rows="3"
+                ></textarea>
+              </div>
+
+              <div class="ask-field">
+                <label for="ask-message">Your message</label>
+                <textarea
+                  id="ask-message"
+                  name="message"
+                  rows="6"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="ask-hp" aria-hidden="true">
+                <label for="ask-website">Website</label>
+                <input
+                  id="ask-website"
+                  name="website"
+                  type="text"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="cta-row ask-actions">
+                <button class="btn btn-primary" type="submit" id="ask-submit">
+                  Send to Coach Dan
+                </button>
+              </div>
+
+              <p
+                class="ask-status"
+                id="ask-coach-dan-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+            </form>
           </div>
         </div>
       </section>

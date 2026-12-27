@@ -238,7 +238,97 @@
     }
   }
 
+  function setupAskCoachDan() {
+    var form = document.querySelector("#ask-coach-dan-form");
+    if (!form) return;
+
+    var ENDPOINT = "https://script.google.com/macros/s/AKfycbz5YFOlUMbQZ6tVHr38iywQA0gvHJ3Db5ngbj5jEW49s0bb-RC22PYVbHEVHah3NK5x/exec";
+    var submitBtn = form.querySelector("#ask-submit");
+    var status = document.querySelector("#ask-coach-dan-status");
+    var defaultLabel = submitBtn ? submitBtn.textContent : "Send to Coach Dan";
+    var sending = false;
+
+    function fieldValue(name) {
+      var field = form.elements.namedItem(name);
+      return field && typeof field.value === "string" ? field.value.trim() : "";
+    }
+
+    function setStatus(kind, html) {
+      if (!status) return;
+      status.hidden = false;
+      status.classList.remove("is-success", "is-error");
+      if (kind) status.classList.add(kind);
+      status.innerHTML = html;
+    }
+
+    function fallbackMessage() {
+      return 'Something went wrong sending that. You can email <a href="mailto:danny@wflpmedia.com">danny@wflpmedia.com</a> or text <a href="sms:+18139225873">(813) 922-5873</a>.';
+    }
+
+    function setSending(isSending) {
+      sending = isSending;
+      if (!submitBtn) return;
+      submitBtn.disabled = isSending;
+      submitBtn.textContent = isSending ? "Sending..." : defaultLabel;
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (sending) return;
+      if (typeof form.reportValidity === "function" && !form.reportValidity()) return;
+
+      var payload = {
+        reason: fieldValue("reason"),
+        name: fieldValue("name"),
+        email: fieldValue("email"),
+        phone: fieldValue("phone"),
+        fishStory: fieldValue("fishStory"),
+        message: fieldValue("message"),
+        website: fieldValue("website"),
+        source: window.location.href
+      };
+
+      setSending(true);
+      if (status) {
+        status.hidden = true;
+        status.textContent = "";
+      }
+
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          return response.text().then(function (text) {
+            return { ok: response.ok, text: text };
+          });
+        })
+        .then(function (result) {
+          var data = null;
+          try {
+            data = JSON.parse(result.text);
+          } catch (e) {
+            data = null;
+          }
+          if (data && data.ok === true) {
+            form.reset();
+            setStatus("is-success", "Thanks. Your message is on its way to Coach Dan.");
+            return;
+          }
+          setStatus("is-error", fallbackMessage());
+        })
+        .catch(function () {
+          setStatus("is-error", fallbackMessage());
+        })
+        .then(function () {
+          setSending(false);
+        });
+    });
+  }
+
   setupNav();
   loadEpisodes();
   setupInstall();
+  setupAskCoachDan();
 })();
