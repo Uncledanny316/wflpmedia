@@ -262,7 +262,7 @@
     }
 
     function fallbackMessage() {
-      return 'Something went wrong sending that. You can email <a href="mailto:danny@wflpmedia.com">danny@wflpmedia.com</a> or text <a href="sms:+18154512448">(815) 451-2448</a>.';
+      return 'Something went wrong sending that. You can email <a href="mailto:danny@wflpmedia.com">danny@wflpmedia.com</a> or leave a voice message on <a href="https://www.speakpipe.com/theflip" target="_blank" rel="noopener noreferrer">SpeakPipe</a>.';
     }
 
     function setSending(isSending) {
