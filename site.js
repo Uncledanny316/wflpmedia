@@ -262,7 +262,7 @@
     }
 
     function fallbackMessage() {
-      return 'Something went wrong sending that. You can email <a href="mailto:danny@wflpmedia.com">danny@wflpmedia.com</a> or text <a href="sms:+18139225873">(813) 922-5873</a>.';
+      return 'Something went wrong sending that. You can email <a href="mailto:danny@wflpmedia.com">danny@wflpmedia.com</a> or text <a href="sms:+18154512448">(815) 451-2448</a>.';
     }
 
     function setSending(isSending) {
