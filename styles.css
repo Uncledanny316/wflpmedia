@@ -18,4 +18,8 @@ body.app-modal-open{overflow:hidden}
 .live-card{padding:10px;background:linear-gradient(180deg,#ffffff08,#ffffff04);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .live-frame{position:relative;width:100%;aspect-ratio:16 / 9;overflow:hidden;border-radius:16px;background:#000}
 .live-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.live-actions{margin:14px 4px 4px}
+.live-actions{margin:0 0 22px}
+.live-card{padding:16px 10px 10px}
+.get-app-btn{gap:8px;border-color:#e67e2280;color:var(--cream);background:#e67e2214}
+.get-app-btn:hover,.get-app-btn:focus-visible{border-color:var(--amber-hot);color:#fff}
+.get-app-icon{flex:none;color:var(--amber-hot)}
