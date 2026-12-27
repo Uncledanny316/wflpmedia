@@ -1,7 +1,7 @@
 {
   "name": "The Flip - WFLP Media",
   "short_name": "The Flip",
-  "description": "The Flip podcast with Danny on WFLP Media.",
+  "description": "The Flip podcast with Danny Lynam on WFLP Media.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
