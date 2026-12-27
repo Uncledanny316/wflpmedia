@@ -1,0 +1,130 @@
+// THE FLIP / WFLP Media static site script. No backend needed.
+(function () {
+  "use strict";
+
+  var FEED = "https://anchor.fm/s/10d47e5d8/podcast/rss";
+
+  function setupNav() {
+    var toggle = document.querySelector(".nav-toggle");
+    var nav = document.querySelector("#site-nav");
+    if (!toggle || !nav) return;
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function cleanText(s) {
+    var div = document.createElement("div");
+    div.innerHTML = String(s || "");
+    var text = (div.textContent || "").replace(/\s+/g, " ").trim();
+    // Keep visible copy free of em and en dashes.
+    text = text.replace(/\s*\u2014\s*/g, ", ").replace(/\s*\u2013\s*/g, ": ");
+    return text.replace(/\s+,/g, ",");
+  }
+
+  function fmtDate(s) {
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function render(list, sourceLabel) {
+    var el = document.querySelector("#episode-list");
+    var status = document.querySelector("#feed-status");
+    var fallback = document.querySelector("#feed-fallback");
+    if (!el || !status || !fallback) return;
+    fallback.hidden = true;
+    if (!list.length) return; // keep the episodes already in the page
+    status.textContent = list.length === 1
+      ? "1 episode from " + sourceLabel + "."
+      : list.length + " episodes from " + sourceLabel + ".";
+    el.innerHTML = list.slice(0, 8).map(function (ep) {
+      var audio = ep.audio ? '<audio controls preload="none" src="' + esc(ep.audio) + '"></audio>' : "";
+      return '<article class="episode">' +
+        "<h4>" + esc(ep.title) + "</h4>" +
+        '<p class="episode-meta">' + esc(ep.meta) + "</p>" +
+        "<p>" + esc(ep.summary) + "</p>" +
+        audio +
+        "</article>";
+    }).join("");
+  }
+
+  function parseFeed(xmlText) {
+    var doc = new DOMParser().parseFromString(xmlText, "text/xml");
+    if (doc.querySelector("parsererror")) throw new Error("Feed parse failed");
+    return Array.prototype.map.call(doc.querySelectorAll("item"), function (item) {
+      function txt(sel) {
+        var n = item.querySelector(sel);
+        return n ? (n.textContent || "").trim() : "";
+      }
+      var durNode = item.getElementsByTagName("itunes:duration")[0];
+      var sumNode = item.getElementsByTagName("itunes:summary")[0];
+      var enc = item.querySelector("enclosure");
+      var title = cleanText(txt("title")) || "Untitled episode";
+      var dur = durNode ? (durNode.textContent || "").trim() : "";
+      var summary = cleanText(txt("description") || (sumNode ? sumNode.textContent : ""));
+      var meta = [fmtDate(txt("pubDate")), dur].filter(Boolean).join(" \u00b7 ");
+      return { title: title, summary: summary, audio: enc ? enc.getAttribute("url") || "" : "", meta: meta };
+    });
+  }
+
+  function loadStatic() {
+    return fetch("/episodes.json", { cache: "no-cache" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("episodes.json failed");
+        return r.json();
+      })
+      .then(function (data) {
+        var eps = (data && data.episodes) || [];
+        render(eps.map(function (e) {
+          return { title: cleanText(e.title), summary: cleanText(e.summary), audio: e.audio, meta: e.meta };
+        }), "the show feed");
+      })
+      .catch(function () {
+        // The page already contains the latest episode in plain HTML, so leave it.
+      });
+  }
+
+  function loadEpisodes() {
+    var opts = { headers: { Accept: "application/rss+xml, text/xml" } };
+    var timer = null;
+    if (typeof AbortController !== "undefined") {
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, 8000);
+    }
+    fetch(FEED, opts)
+      .then(function (r) {
+        if (!r.ok) throw new Error("Feed request failed");
+        return r.text();
+      })
+      .then(function (text) {
+        if (timer) clearTimeout(timer);
+        var eps = parseFeed(text);
+        if (!eps.length) throw new Error("Feed empty");
+        render(eps, "the live feed");
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        loadStatic();
+      });
+  }
+
+  setupNav();
+  loadEpisodes();
+})();
